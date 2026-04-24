@@ -1,0 +1,269 @@
+/* ============================================================
+   WORKOPIA — CUSTOM STYLESHEET
+   Pangalan ng Student: ______________________________
+   Theme Name:          Premium Interactive Workopia
+   ============================================================ */
+
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+
+/* ----------------------------------------------------------------
+   SECTION 1: MGA KULAY (Colors)
+   ---------------------------------------------------------------- */
+:root {
+  --color-header:       #0f172a;
+  --color-accent:       #f59e0b;
+  --color-page-bg:      #f1f5f9;
+  --color-card-bg:      #ffffff;
+  --color-heading:      #0f172a;
+  --color-body-text:    #475569;
+  --color-link:         #2563eb;
+  --color-tag-bg:       #e0f2fe;
+  --color-tag-text:     #0369a1;
+  --color-footer:       #0f172a;
+  --showcase-overlay:   rgba(15, 23, 42, 0.8);
+}
+
+
+/* ----------------------------------------------------------------
+   SECTION 2: MGA FONT (Typography)
+   ---------------------------------------------------------------- */
+:root {
+  --font-heading: 'Poppins', sans-serif;
+  --font-body:    'Poppins', sans-serif;
+}
+
+
+/* ----------------------------------------------------------------
+   SECTION 3: HUGIS AT ESTILO (Shape & Style)
+   ---------------------------------------------------------------- */
+:root {
+  --border-radius: 20px;
+  --card-shadow:   0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* ================================================================
+   === MAIN STYLING ===
+   ================================================================ */
+
+* {
+  transition: all 0.3s ease;
+}
+
+body {
+  font-family: var(--font-body) !important;
+  background: radial-gradient(circle at top, #eef2ff, #f8fafc) !important;
+  color: var(--color-body-text) !important;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* LINKS */
+a {
+  color: var(--color-link);
+  position: relative;
+}
+
+a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: var(--color-accent);
+  transition: 0.3s;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+
+/* ================================================================
+   NAVBAR (GLASS EFFECT)
+   ================================================================ */
+header {
+  background: rgba(15, 23, 42, 0.7) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+
+/* ================================================================
+   HERO SECTION (BIG UPGRADE)
+   ================================================================ */
+
+.overlay {
+  background: linear-gradient(
+    120deg,
+    rgba(15,23,42,0.95),
+    rgba(15,23,42,0.65)
+  ) !important;
+}
+
+.showcase h1 {
+  color: #fff !important;
+  font-size: 3rem;
+  text-shadow: 0 5px 25px rgba(0,0,0,0.7);
+  animation: fadeUp 1s ease;
+}
+
+.showcase p {
+  color: #e2e8f0 !important;
+  animation: fadeUp 1.3s ease;
+}
+
+/* SEARCH BAR (GLASS + FLOAT) */
+.showcase input {
+  background: rgba(255,255,255,0.15) !important;
+  backdrop-filter: blur(10px);
+  color: white !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 14px !important;
+  padding: 14px;
+}
+
+.showcase input::placeholder {
+  color: #cbd5e1;
+}
+
+/* SEARCH BUTTON GLOW */
+.bg-yellow-500 {
+  background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 20px rgba(245,158,11,0.5);
+}
+
+.bg-yellow-500:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px rgba(245,158,11,0.8);
+}
+
+
+/* ================================================================
+   CARDS (INTERACTIVE + PREMIUM)
+   ================================================================ */
+
+.bg-white {
+  background: rgba(255,255,255,0.9) !important;
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* SHINE EFFECT */
+.bg-white::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+  transform: skewX(-20deg);
+}
+
+.bg-white:hover::before {
+  left: 120%;
+  transition: 0.8s;
+}
+
+/* FLOAT + SCALE */
+.bg-white:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+
+/* ================================================================
+   TAGS
+   ================================================================ */
+
+.bg-indigo-100 {
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+  border-radius: 999px;
+}
+
+.text-indigo-700 {
+  font-weight: 600;
+}
+
+
+/* ================================================================
+   IMAGE FIX (NO BLUR + NICE EFFECT)
+   ================================================================ */
+
+img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+
+  transition: transform 0.4s ease;
+}
+
+img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+footer {
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: #94a3b8;
+}
+
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section {
+  animation: fadeUp 0.8s ease;
+}
+
+
+/* ================================================================
+   SCROLLBAR
+   ================================================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2563eb, #f59e0b);
+  border-radius: 999px;
+}
